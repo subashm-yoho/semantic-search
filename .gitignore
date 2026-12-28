@@ -6,3 +6,5 @@ old_files/
 
 chunks.jsonl
 .pytest_cache/
+
+embeddings_cache.pkl
