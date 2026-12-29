@@ -9,10 +9,9 @@ from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 from qdrant_client import models
 
-# search.py, store.py are inside src
 sys.path.insert(0, str(Path(__file__).parent))
 
-from search import model          # loads once at startup
+from search import model         
 from store import NAME, client
 
 load_dotenv()
@@ -109,7 +108,8 @@ def upload_document(file: UploadFile = File(...)):
     chunks = [
         {"id": make_id(name, page["page"], i), "source": name,
          "doc_type": suffix.lstrip("."), "page": page["page"],
-         "chunk_index": i, "tokens": len(enc.encode(text)), "text": text}
+         "chunk_index": i, "tokens": len(enc.encode(text)), "text": text,
+         "section": page["text"].split("\n")[0].strip()[:80]}
         for page in pages
         for i, text in enumerate(chunk_text(page["text"]))
     ]

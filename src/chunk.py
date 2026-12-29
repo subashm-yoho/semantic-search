@@ -34,6 +34,7 @@ def main():
                     "source": f.name,
                     "doc_type": f.suffix.lstrip(".").lower(),
                     "page": page["page"],
+                    "section": page["text"].split("\n")[0].strip()[:80],
                     "chunk_index": i,
                     "tokens": len(enc.encode(text)),
                     "text": text,
