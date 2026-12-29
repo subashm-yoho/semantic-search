@@ -8,3 +8,5 @@ chunks.jsonl
 .pytest_cache/
 
 embeddings_cache.pkl
+
+.env
